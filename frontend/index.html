@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Kredi kartı kampanyalarını tek bir yerden takip edin">
+    
+    <title>Kampanya Cüzdanı | Türkiye'nin Kampanya Platformu</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="#" class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>Kampanya Cüzdanı</span>
+            </a>
+            
+            <div class="navbar-actions">
+                <!-- Arama (Login sonrası görünür) -->
+                <div id="search-box" class="search-box hidden">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Kampanya ara..." autocomplete="off">
+                    <kbd>⌘K</kbd>
+                </div>
+                
+                <button id="theme-toggle" class="btn-icon" title="Tema Değiştir">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                
+                <div id="user-menu" class="user-menu hidden">
+                    <button class="user-btn" id="user-btn">
+                        <div class="avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="user-email-text">Kullanıcı</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="#" onclick="logout(); return false;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Çıkış Yap
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Login Section -->
+            <section id="login-section" class="login-section">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="login-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h1>Hoş Geldiniz</h1>
+                        <p>Kampanya Cüzdanı'na giriş yapın</p>
+                    </div>
+                    
+                    <form id="login-form" onsubmit="login(event)">
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                E-posta
+                            </label>
+                            <input type="email" id="email" placeholder="ornek@email.com" value="ben@test.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Şifre
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="password" placeholder="••••••••" value="123456" required>
+                                <button type="button" class="btn-icon" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="password-toggle-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+                            <span>Giriş Yap</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="login-footer">
+                        <p>Hesabınız yok mu? <a href="#" onclick="showToast('Kayıt sistemi yakında!', 'info')">Kayıt Ol</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="dashboard-section hidden">
+                
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <i class="fas fa-tags"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total">0</span>
+                            <span class="stat-label">Toplam Kampanya</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-credit-card"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-cards">0</span>
+                            <span class="stat-label">Kartlarım</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-wallet">0</span>
+                            <span class="stat-label">Cüzdanımdaki</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wallet Cards Section -->
+                <div class="wallet-section">
+                    <div class="wallet-header">
+                        <h2><i class="fas fa-credit-card"></i> Kartlarım</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="toggleWalletPanel()">
+                            <i class="fas fa-plus"></i>
+                            Kart Ekle
+                        </button>
+                    </div>
+                    
+                    <!-- Add Card Panel (Collapsed) -->
+                    <div id="add-card-panel" class="add-card-panel hidden">
+                        <div class="add-card-content">
+                            <select id="card-select" class="form-select">
+                                <option value="">Kart seçin...</option>
+                            </select>
+                            <button onclick="addCardToWallet()" class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Ekle
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- My Cards List -->
+                    <div id="my-wallet-cards" class="wallet-cards">
+                        <div class="wallet-empty">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Henüz kart eklemediniz</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label><i class="fas fa-university"></i> Banka</label>
+                            <select id="filter-bank" class="form-select" onchange="resetAndLoad()">
+                                <option value="">Tüm Bankalar</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label><i class="fas fa-layer-group"></i> Kategori</label>
+                            <select id="filter-category" class="form-select" onchange="resetAndLoad()">
+                                <option value="">Tüm Kategoriler</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label><i class="fas fa-sort"></i> Sırala</label>
+                            <select id="filter-sort" class="form-select" onchange="resetAndLoad()">
+                                <option value="newest">En Yeni</option>
+                                <option value="oldest">En Eski</option>
+                                <option value="az">A-Z</option>
+                                <option value="za">Z-A</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-outline" onclick="clearFilters()">
+                            <i class="fas fa-times"></i>
+                            Temizle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" id="tab-wallet" onclick="switchTab('wallet')">
+                        <i class="fas fa-wallet"></i>
+                        Cüzdanımdaki Fırsatlar
+                        <span class="tab-badge" id="tab-wallet-count">0</span>
+                    </button>
+                    <button class="tab" id="tab-all" onclick="switchTab('all')">
+                        <i class="fas fa-th-large"></i>
+                        Tüm Kampanyalar
+                        <span class="tab-badge" id="tab-all-count">0</span>
+                    </button>
+                </div>
+
+                <!-- Campaign Grid -->
+                <div id="campaign-grid" class="campaign-grid">
+                    <!-- Campaigns will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Kampanya Bulunamadı</h3>
+                    <p>Filtrelerinizi değiştirmeyi veya tüm kampanyalara göz atmayı deneyin.</p>
+                    <button class="btn btn-primary" onclick="clearFilters(); switchTab('all');">
+                        Tüm Kampanyaları Göster
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Kampanyalar yükleniyor...</p>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="pagination hidden">
+                    <button class="btn btn-outline" id="btn-prev" onclick="changePage(-1)" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                        Önceki
+                    </button>
+                    <div class="page-info">
+                        <span id="page-current">1</span> / <span id="page-total">1</span>
+                    </div>
+                    <button class="btn btn-outline" id="btn-next" onclick="changePage(1)">
+                        Sonraki
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Kampanya Cüzdanı. Tüm hakları saklıdır.</p>
+            <p class="footer-note">Bu site yalnızca bilgilendirme amaçlıdır. Kampanya detayları için bankaların resmi sitelerini ziyaret edin.</p>
+        </div>
+    </footer>
+
+    <!-- Campaign Modal -->
+    <div id="campaign-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

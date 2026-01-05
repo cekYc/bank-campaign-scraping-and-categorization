@@ -1,0 +1,46 @@
+name: Feature Request
+description: Yeni bir özellik önerin
+title: "[FEATURE]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Özellik öneriniz için teşekkürler! 💡
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Hangi problemi çözecek bu özellik?
+      placeholder: "X yapmak istediğimde Y sorunu yaşıyorum..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Önerilen Çözüm
+      description: Ne tür bir çözüm istiyorsunuz?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatifler
+      description: Düşündüğünüz alternatif çözümler var mı?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Ek Bağlam
+      description: Özellik hakkında başka bilgi ekleyin (mockup, ekran görüntüsü, vb.)
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Bu özelliği daha önce araştırdım ve önerilmemiş
+          required: true
