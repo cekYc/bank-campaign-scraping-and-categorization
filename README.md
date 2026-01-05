@@ -1,212 +1,181 @@
-<div align="center">
+# Bank Campaign Scraper and Categorizer
 
-# 🏦 Bank Campaign Scraper & Categorizer
+A platform that automatically scrapes credit card campaigns from Turkish banks, categorizes them using AI-powered classification, and provides personalized campaign recommendations.
 
-**Türk bankalarının kredi kartı kampanyalarını otomatik toplayan, akıllı kategorize eden ve kişiselleştirilmiş fırsatlar sunan platform.**
+## Supported Banks
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109-green.svg)](https://fastapi.tiangolo.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+| Bank | Card | Status |
+|------|------|--------|
+| Akbank | Axess | Active |
+| Garanti BBVA | Bonus | Active |
+| Is Bankasi | Maximum | Active |
+| Yapi Kredi | World | Active |
+| DenizBank | Bonus | Active |
+| Alternatif Bank | - | Active |
+| Anadolubank | - | Active |
 
-[Türkçe](#-özellikler) | [English](#-features)
+## Features
 
-<img src="https://raw.githubusercontent.com/cekYc/bank-campaign-scraping-and-categorization/main/docs/screenshot.png" alt="Screenshot" width="800">
+- **Automatic Scraping**: Web scraping with Playwright for 7 Turkish banks
+- **Smart Categorization**: 20 categories, 1000+ brands, weighted scoring system
+- **Personal Wallet**: Add your cards and see personalized campaigns
+- **Secure Authentication**: JWT-based authentication
+- **Dark Mode**: Eye-friendly dark theme
+- **Responsive Design**: Mobile-friendly modern interface
+- **Toast Notifications**: Real-time feedback
+- **Advanced Filters**: Filter by bank, category, sorting options
 
-</div>
-
----
-
-## 🎯 Proje Hakkında
-
-Bu proje, Türkiye'deki büyük bankaların kredi kartı kampanyalarını **web scraping** ile otomatik olarak toplar, **AI tabanlı kategorileme** sistemi ile sınıflandırır ve kullanıcılara **kişiselleştirilmiş kampanya önerileri** sunar.
-
-### Desteklenen Bankalar
-
-| Banka | Kart | Durum |
-|-------|------|-------|
-| Akbank | Axess | ✅ Aktif |
-| Garanti BBVA | Bonus | ✅ Aktif |
-| İş Bankası | Maximum | ✅ Aktif |
-| Yapı Kredi | World | ✅ Aktif |
-| DenizBank | Bonus | ✅ Aktif |
-| Alternatif Bank | - | ✅ Aktif |
-| Anadolubank | - | ✅ Aktif |
-
----
-
-## ✨ Özellikler
-
-- 🔍 **Otomatik Tarama**: Playwright ile 7 bankadan kampanya çekme
-- 🧠 **Akıllı Kategorileme**: 20 kategori, 1000+ marka, ağırlıklı puanlama sistemi
-- 💳 **Kişisel Cüzdan**: Kartlarınızı ekleyin, size özel kampanyaları görün
-- 🔐 **Güvenli Giriş**: JWT tabanlı kimlik doğrulama
-- 🌙 **Dark Mode**: Göz yormayan karanlık tema
-- 📱 **Responsive**: Mobil uyumlu modern arayüz
-- 🔔 **Toast Bildirimleri**: Anlık geri bildirimler
-- 🔎 **Gelişmiş Filtreler**: Banka, kategori, sıralama
-
----
-
-## 🚀 Hızlı Başlangıç
-
-### Gereksinimler
+## Requirements
 
 - Python 3.9+
 - MySQL 8.0+
 - Git
 
-### Kurulum
+## Quick Start
+
+### Installation
 
 ```bash
-# 1. Projeyi klonlayın
+# 1. Clone the repository
 git clone https://github.com/cekYc/bank-campaign-scraping-and-categorization.git
 cd bank-campaign-scraping-and-categorization
 
-# 2. Virtual environment oluşturun
+# 2. Create a virtual environment
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
-# veya
+# or
 venv\Scripts\activate     # Windows
 
-# 3. Kurulum scriptini çalıştırın
+# 3. Run the setup script
 python setup.py
 ```
 
-Setup scripti otomatik olarak:
-- ✅ Python paketlerini yükler
-- ✅ MySQL veritabanını oluşturur
-- ✅ Tabloları hazırlar
-- ✅ Başlangıç verilerini yükler
-- ✅ Playwright tarayıcılarını kurar
+The setup script automatically:
+- Installs Python packages
+- Creates the MySQL database
+- Sets up tables
+- Loads initial data
+- Installs Playwright browsers
 
-### Çalıştırma
+### Running
 
 ```bash
-# API'yi başlatın
+# Start the API
 python start_api.py
 
-# Başka bir terminalde frontend'i başlatın
+# In another terminal, start the frontend
 cd frontend
 python -m http.server 3000
 ```
 
-🌐 **API**: http://localhost:8000  
-🖥️ **Frontend**: http://localhost:3000  
-📚 **Swagger Docs**: http://localhost:8000/docs
+- **API**: http://localhost:8000
+- **Frontend**: http://localhost:3000
+- **Swagger Docs**: http://localhost:8000/docs
 
----
-
-## 📁 Proje Yapısı
+## Project Structure
 
 ```
 bank-campaign-scraping-and-categorization/
-├── 📂 api/                    # FastAPI REST API
-│   ├── main.py               # Ana API dosyası
-│   └── schemas.py            # Pydantic şemaları
-│
-├── 📂 core/                   # Çekirdek modüller
-│   ├── config.py             # Yapılandırma ayarları
-│   ├── models.py             # SQLAlchemy modelleri
-│   ├── security.py           # JWT ve şifreleme
-│   ├── seed.py               # Başlangıç verileri
-│   └── categorizer.py        # 🧠 Akıllı kategorileme
-│
-├── 📂 scrapers/               # Banka scraperları
-│   ├── base_scraper.py       # Temel scraper sınıfı
-│   ├── akbank.py             # Akbank (Axess)
-│   ├── garanti.py            # Garanti (Bonus)
-│   ├── isbank.py             # İş Bankası (Maximum)
-│   ├── yapi_kredi.py         # Yapı Kredi (World)
-│   ├── denizbank.py          # DenizBank
-│   ├── alternatif_bank.py    # Alternatif Bank
-│   └── anadolubank.py        # Anadolubank
-│
-├── 📂 frontend/               # Web arayüzü
-│   ├── index.html            # Ana sayfa
-│   ├── styles.css            # Modern CSS
-│   └── app.js                # JavaScript
-│
-├── 🔧 setup.py                # Kurulum scripti
-├── 🚀 start_api.py            # API başlatıcı
-├── 🔄 run_all.py              # Tüm scraperları çalıştır
-├── 🏦 scrape_bank.py          # Tek banka scraper
-├── 🧹 clean_data.py           # Veritabanı temizleyici
-├── 📋 requirements.txt        # Python bağımlılıkları
-├── ⚙️ .env.example            # Örnek çevre değişkenleri
-└── 📄 LICENSE                 # MIT Lisansı
+|-- api/                    # FastAPI REST API
+|   |-- main.py             # Main API file
+|   |-- schemas.py          # Pydantic schemas
+|
+|-- core/                   # Core modules
+|   |-- config.py           # Configuration settings
+|   |-- models.py           # SQLAlchemy models
+|   |-- security.py         # JWT and encryption
+|   |-- seed.py             # Seed data
+|   |-- categorizer.py      # Smart categorization
+|
+|-- scrapers/               # Bank scrapers
+|   |-- base_scraper.py     # Base scraper class
+|   |-- akbank.py           # Akbank (Axess)
+|   |-- garanti.py          # Garanti (Bonus)
+|   |-- isbank.py           # Is Bankasi (Maximum)
+|   |-- yapi_kredi.py       # Yapi Kredi (World)
+|   |-- denizbank.py        # DenizBank
+|   |-- alternatif_bank.py  # Alternatif Bank
+|   |-- anadolubank.py      # Anadolubank
+|
+|-- frontend/               # Web interface
+|   |-- index.html          # Main page
+|   |-- styles.css          # Modern CSS
+|   |-- app.js              # JavaScript
+|
+|-- setup.py                # Installation script
+|-- start_api.py            # API launcher
+|-- run_all.py              # Run all scrapers
+|-- scrape_bank.py          # Single bank scraper
+|-- clean_data.py           # Database cleaner
+|-- requirements.txt        # Python dependencies
+|-- .env.example            # Example environment variables
+|-- LICENSE                 # MIT License
 ```
 
----
+## Usage
 
-## 🔧 Kullanım
-
-### Kampanya Tarama
+### Campaign Scraping
 
 ```bash
-# Tüm bankaları tara
+# Scrape all banks
 python run_all.py
 
-# Tek bir bankayı tara
+# Scrape a single bank
 python scrape_bank.py akbank
 python scrape_bank.py garanti
 python scrape_bank.py isbank
 
-# Mevcut bankaları listele
+# List available banks
 python scrape_bank.py --list
 ```
 
-### API Endpointleri
+### API Endpoints
 
-| Endpoint | Method | Açıklama |
-|----------|--------|----------|
-| `/register` | POST | Yeni kullanıcı kaydı |
-| `/token` | POST | Giriş yap, token al |
-| `/campaigns` | GET | Tüm kampanyaları listele |
-| `/campaigns/count` | GET | Kampanya sayısı |
-| `/categories` | GET | Tüm kategoriler |
-| `/wallet/my-campaigns` | GET | Cüzdana özel kampanyalar |
-| `/wallet/add` | POST | Cüzdana kart ekle |
-| `/wallet/remove` | POST | Cüzdandan kart çıkar |
-| `/wallet/cards` | GET | Cüzdandaki kartlar |
-| `/cards` | GET | Tüm kartları listele |
-| `/banks/sorted` | GET | Bankaları kampanya sayısına göre sırala |
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/register` | POST | Register new user |
+| `/token` | POST | Login, get token |
+| `/campaigns` | GET | List all campaigns |
+| `/campaigns/count` | GET | Campaign count |
+| `/categories` | GET | All categories |
+| `/wallet/my-campaigns` | GET | Wallet-specific campaigns |
+| `/wallet/add` | POST | Add card to wallet |
+| `/wallet/remove` | POST | Remove card from wallet |
+| `/wallet/cards` | GET | Cards in wallet |
+| `/cards` | GET | List all cards |
+| `/banks/sorted` | GET | Banks sorted by campaign count |
 
----
+## Categorization System
 
-## 🧠 Kategorileme Sistemi
+The smart categorization system uses weighted scoring:
 
-Akıllı kategorileme sistemi **ağırlıklı puanlama** kullanır:
-
-| Kaynak | Puan |
-|--------|------|
-| Marka Eşleşmesi | 2.0 |
+| Source | Score |
+|--------|-------|
+| Brand Match | 2.0 |
 | Regex Pattern | 1.5 |
-| Anahtar Kelime | 1.0 |
+| Keyword | 1.0 |
 
-### 20 Kategori
+### 20 Categories
 
-`Market` `Akaryakıt` `Giyim` `Elektronik` `Restoran` `Seyahat` `E-Ticaret` `Kozmetik` `Sağlık` `Eğitim` `Eğlence` `Ev & Yaşam` `Otomotiv` `Finans` `Telekomünikasyon` `Spor` `Çocuk & Bebek` `Kitap & Kırtasiye` `Pet Shop` `Diğer`
+Market, Gasoline, Clothing, Electronics, Restaurant, Travel, E-Commerce, Cosmetics, Health, Education, Entertainment, Home & Living, Automotive, Finance, Telecommunications, Sports, Kids & Baby, Books & Stationery, Pet Shop, Other
 
-### 1000+ Desteklenen Marka
+### 1000+ Supported Brands
 
-Migros, CarrefourSA, BİM, A101, Trendyol, Hepsiburada, LC Waikiki, Koton, MediaMarkt, Apple, Samsung, Opet, Shell, BP, THY, Pegasus, Netflix, Spotify ve daha fazlası...
+Migros, CarrefourSA, BIM, A101, Trendyol, Hepsiburada, LC Waikiki, Koton, MediaMarkt, Apple, Samsung, Opet, Shell, BP, THY, Pegasus, Netflix, Spotify, and more...
 
----
+## Configuration
 
-## ⚙️ Yapılandırma
-
-`.env` dosyasını düzenleyerek ayarları değiştirebilirsiniz:
+Edit the `.env` file to change settings:
 
 ```env
-# Veritabanı
+# Database
 DB_USER=root
 DB_PASSWORD=your_password
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=kampanya_db
 
-# Güvenlik
+# Security
 SECRET_KEY=your_super_secret_key_here
 ACCESS_TOKEN_EXPIRE_MINUTES=60
 
@@ -216,70 +185,54 @@ API_PORT=8000
 DEBUG=True
 ```
 
----
+## Test User
 
-## 🧪 Test Kullanıcısı
+Default test user:
+- **Email**: ben@test.com
+- **Password**: 123456
 
-Varsayılan test kullanıcısı:
-- **Email**: `ben@test.com`
-- **Şifre**: `123456`
+## Troubleshooting
 
----
-
-## 🐛 Sorun Giderme
-
-<details>
-<summary><b>MySQL bağlantı hatası</b></summary>
+### MySQL Connection Error
 
 ```bash
-# MySQL servisini kontrol edin
+# Check MySQL service
 sudo systemctl status mysql
 
-# .env dosyasındaki ayarları doğrulayın
+# Verify .env settings
 cat .env
 ```
-</details>
 
-<details>
-<summary><b>Playwright hatası</b></summary>
+### Playwright Error
 
 ```bash
-# Tarayıcıları yükleyin
+# Install browsers
 playwright install chromium
 ```
-</details>
 
-<details>
-<summary><b>Import hatası</b></summary>
+### Import Error
 
 ```bash
-# Proje dizininde olduğunuzdan emin olun
+# Make sure you are in the project directory
 cd /path/to/bank-campaign-scraping-and-categorization
 python -c "from core.models import Campaign; print('OK')"
 ```
-</details>
 
----
+## Contributing
 
-## 🤝 Katkıda Bulunma
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-Katkılarınızı bekliyoruz! Detaylar için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/new-bank`)
+3. Commit your changes (`git commit -am 'Add new bank'`)
+4. Push to the branch (`git push origin feature/new-bank`)
+5. Open a Pull Request
 
-1. 🍴 Fork'layın
-2. 🌿 Feature branch oluşturun (`git checkout -b feature/yeni-banka`)
-3. 💾 Commit'leyin (`git commit -am 'Yeni banka eklendi'`)
-4. 📤 Push'layın (`git push origin feature/yeni-banka`)
-5. 🔃 Pull Request açın
+## License
 
----
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📜 Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
-
----
-
-## 🙏 Teşekkürler
+## Acknowledgments
 
 - [FastAPI](https://fastapi.tiangolo.com/) - Modern Python web framework
 - [Playwright](https://playwright.dev/) - Browser automation
@@ -287,12 +240,6 @@ Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
 
 ---
 
-<div align="center">
+If you like this project, please give it a star!
 
-**⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!**
-
-[🐛 Bug Report](https://github.com/cekYc/bank-campaign-scraping-and-categorization/issues) · [💡 Feature Request](https://github.com/cekYc/bank-campaign-scraping-and-categorization/issues)
-
-Made with ❤️ in Turkey
-
-</div>
+[Bug Report](https://github.com/cekYc/bank-campaign-scraping-and-categorization/issues) | [Feature Request](https://github.com/cekYc/bank-campaign-scraping-and-categorization/issues)
