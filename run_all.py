@@ -3,6 +3,7 @@
 🏦 Tüm Banka Scraper'larını Çalıştır
 """
 import os
+import subprocess
 import sys
 import time
 
@@ -10,15 +11,16 @@ import time
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(PROJECT_DIR)
 sys.path.insert(0, PROJECT_DIR)
+# Windows: emojili çıktı yönlendirilince (dosya/pipe) çökmesin
+sys.stdout.reconfigure(encoding="utf-8")
 
 def run_script(script_path):
     print(f"\n{'='*60}")
     print(f"🚀 BAŞLATILIYOR: {script_path}")
     print(f"{'='*60}")
     
-    # Python yorumlayıcısını al
-    python_cmd = sys.executable
-    exit_code = os.system(f"{python_cmd} {script_path}")
+    # Liste olarak verince yolda boşluk olsa da (ör. C:\Program Files) sorun çıkmaz
+    exit_code = subprocess.run([sys.executable, script_path]).returncode
     
     if exit_code != 0:
         print(f"❌ HATA: {script_path} çalışırken bir sorun oluştu! (Kod: {exit_code})")

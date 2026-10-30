@@ -573,4 +573,5 @@ class Categorizer:
 
 if __name__ == "__main__":
     brain = Categorizer()
+    brain.run()
     brain.run(verbose=True)

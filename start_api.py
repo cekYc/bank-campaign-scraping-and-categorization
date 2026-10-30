@@ -9,6 +9,8 @@ import os
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(PROJECT_DIR)
 sys.path.insert(0, PROJECT_DIR)
+# Windows: emojili çıktı yönlendirilince (dosya/pipe) çökmesin
+sys.stdout.reconfigure(encoding="utf-8")
 
 def main():
     print("""

@@ -11,13 +11,15 @@ import os
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(PROJECT_DIR)
 sys.path.insert(0, PROJECT_DIR)
+# Windows: emojili çıktı yönlendirilince (dosya/pipe) çökmesin
+sys.stdout.reconfigure(encoding="utf-8")
 
 def run_command(command, description):
     """Komut çalıştır ve sonucu göster"""
     print(f"\n{'='*50}")
     print(f"🔄 {description}")
     print(f"{'='*50}")
-    result = subprocess.run(command, shell=True)
+    result = subprocess.run(command)
     if result.returncode != 0:
         print(f"⚠️ Uyarı: {description} tamamlanırken bir sorun olabilir.")
     return result.returncode
@@ -104,8 +106,10 @@ def main():
     
     # 1. Bağımlılıkları yükle
     print("\n📚 Python paketleri kontrol ediliyor...")
-    run_command(f"{sys.executable} -m pip install -r requirements.txt -q", 
-                "Bağımlılıklar yükleniyor")
+    if run_command([sys.executable, "-m", "pip", "install", "-r", "requirements.txt", "-q"],
+                   "Bağımlılıklar yükleniyor") != 0:
+        print("\n❌ Python paketleri yüklenemedi. Yukarıdaki pip hatasını kontrol edin.")
+        return
     
     # 2. MySQL kontrol
     if not check_mysql():

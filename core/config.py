@@ -2,7 +2,13 @@
 Uygulama konfigürasyonu - Tüm ayarlar burada merkezi olarak yönetilir.
 """
 import os
+import sys
 from dotenv import load_dotenv
+
+# Windows'ta çıktı dosyaya/pipe'a yönlendirilince emojiler cp1254'e çevrilemiyor ve program çöküyor
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8")
 
 # .env dosyasını yükle
 load_dotenv()

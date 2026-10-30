@@ -10,15 +10,19 @@ import os
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(PROJECT_DIR)
 sys.path.insert(0, PROJECT_DIR)
+# Windows: emojili çıktı yönlendirilince (dosya/pipe) çökmesin
+sys.stdout.reconfigure(encoding="utf-8")
+# Scraper'lar "from base_scraper import ..." kullandığı için scrapers klasörü de yolda olmalı
+sys.path.insert(0, os.path.join(PROJECT_DIR, "scrapers"))
 
 AVAILABLE_BANKS = {
     "akbank": "scrapers.akbank.AkbankScraper",
     "garanti": "scrapers.garanti.GarantiScraper",
-    "is-bankasi": "scrapers.isbank.IsbankScraper",
+    "is-bankasi": "scrapers.isbank.IsBankScraper",
     "yapi-kredi": "scrapers.yapi_kredi.YapiKrediScraper",
     "alternatif-bank": "scrapers.alternatif_bank.AlternatifBankScraper",
-    "anadolubank": "scrapers.anadolubank.AnadolubankScraper",
-    "denizbank": "scrapers.denizbank.DenizbankScraper",
+    "anadolubank": "scrapers.anadolubank.AnadoluBankScraper",
+    "denizbank": "scrapers.denizbank.DenizBankScraper",
 }
 
 def list_banks():
@@ -56,7 +60,9 @@ def main():
     
     bank_slug = sys.argv[1].lower()
     
-    if bank_slug == "all":
+    if bank_slug == "--list":
+        list_banks()
+    elif bank_slug == "all":
         for slug in AVAILABLE_BANKS.keys():
             run_scraper(slug)
     else:

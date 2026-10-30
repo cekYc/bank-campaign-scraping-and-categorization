@@ -11,9 +11,9 @@ def clean_campaigns():
         session.execute(text("TRUNCATE TABLE campaigns;"))
         
         # 3. Ara tabloyu (kampanya-kart eşleşmelerini) de boşaltalım ki çöp kalmasın
-        # (Eğer veritabanında 'campaign_cards' diye bir tablo varsa)
+        # (Tablo adı core/models.py'deki campaign_card_association ile aynı olmalı)
         try:
-            session.execute(text("TRUNCATE TABLE campaign_cards;"))
+            session.execute(text("TRUNCATE TABLE campaign_card_relation;"))
         except:
             pass # Tablo yoksa sorun yok
             

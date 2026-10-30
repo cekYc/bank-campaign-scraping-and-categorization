@@ -29,6 +29,7 @@ A platform that automatically scrapes credit card campaigns from Turkish banks, 
 
 - Python 3.9+
 - MySQL 8.0+
+- Google Chrome (used by the Is Bankasi scraper)
 - Git
 
 ## Quick Start
@@ -123,7 +124,7 @@ python run_all.py
 # Scrape a single bank
 python scrape_bank.py akbank
 python scrape_bank.py garanti
-python scrape_bank.py isbank
+python scrape_bank.py is-bankasi
 
 # List available banks
 python scrape_bank.py --list

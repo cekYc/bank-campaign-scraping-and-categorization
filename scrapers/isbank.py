@@ -1,3 +1,4 @@
+import os
 import time
 import undetected_chromedriver as uc
 from bs4 import BeautifulSoup
@@ -17,21 +18,28 @@ class IsBankScraper(BaseScraper):
         print(f"--- {self.bank.name} Taraması Başlıyor (Undetected Mode) ---")
         
         # 1. Tarayıcı Ayarları
-        options = uc.ChromeOptions()
-        # options.add_argument('--headless') # Debug için kapalı kalsın
-        options.binary_location = "/usr/bin/google-chrome"
-        options.add_argument('--no-sandbox') 
-        options.add_argument('--disable-dev-shm-usage')
+        # ChromeOptions tekrar kullanılamıyor, bu yüzden her denemede yenisini oluşturuyoruz
+        def build_options():
+            options = uc.ChromeOptions()
+            # options.add_argument('--headless') # Debug için kapalı kalsın
+            # Chrome yolu verilmezse undetected_chromedriver her işletim sisteminde kendisi bulur
+            chrome_binary = os.getenv("CHROME_BINARY")
+            if chrome_binary:
+                options.binary_location = chrome_binary
+            options.add_argument('--no-sandbox')
+            options.add_argument('--disable-dev-shm-usage')
+            return options
 
         print("Tarayıcı hazırlanıyor...")
-        
+
         driver = None
         try:
             try:
-                driver = uc.Chrome(options=options)
-            except Exception:
+                driver = uc.Chrome(options=build_options())
+            except Exception as e:
                 # Versiyon hatası olursa
-                driver = uc.Chrome(options=options, version_main=None)
+                print(f"Tarayıcı ilk denemede açılamadı ({e}), tekrar deneniyor...")
+                driver = uc.Chrome(options=build_options(), version_main=None)
 
             url = "https://www.maximum.com.tr/kampanyalar"
             print(f"Gidiliyor: {url}")

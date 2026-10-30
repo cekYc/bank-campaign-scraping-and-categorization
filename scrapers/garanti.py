@@ -7,7 +7,7 @@ from base_scraper import BaseScraper
 
 class GarantiScraper(BaseScraper):
     def __init__(self):
-        super().__init__("garanti-bbva")
+        super().__init__("garanti")
 
     def scrape(self):
         if not self.bank:
@@ -60,13 +60,15 @@ class GarantiScraper(BaseScraper):
                             continue
                             
                         link = link_element.get("href")
-                        if link and not link.startswith("http"):
-                            link = "https://www.bonus.com.tr" + link
-                            
+                        if link:
+                            # urljoin "../kampanyalar/x" gibi göreli linkleri de doğru birleştirir
+                            link = urljoin(url, link)
+
                         # 2. BAŞLIK ALMA
                         title_element = item.select_one(".campaign-box__title")
                         if title_element:
-                            title = title_element.get_text(strip=True)
+                            # Ayraç olmadan iç etiketlerdeki metinler bitişik geliyor ("fiyatına6 taksit")
+                            title = title_element.get_text(" ", strip=True)
                         else:
                             title = "Başlıksız Kampanya"
 
@@ -96,7 +98,7 @@ class GarantiScraper(BaseScraper):
                                 "url": link,
                                 "image_url": image_url,
                                 "start_date": today,
-                                "bank_slug": "garanti-bbva",
+                                "bank_slug": "garanti",
                                 "category_slug": "genel"
                             })
                             
